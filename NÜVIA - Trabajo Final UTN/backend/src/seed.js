@@ -1,0 +1,2 @@
+import 'dotenv/config';import {connectDB} from './config/db.js';import Category from './models/Category.js';import {slugify} from './utils/slug.js';
+await connectDB();for(const [name,color] of [['Música','#9877ff'],['Arte y cultura','#e887bd'],['Gastronomía','#e6a65f'],['Deportes','#65c9b0'],['Comunidad','#6e9fe8']])await Category.updateOne({name},{$setOnInsert:{name,color,slug:slugify(name)}},{upsert:true});console.log('Seed completado');process.exit(0);

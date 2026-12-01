@@ -1,0 +1,3 @@
+import {Router} from 'express';import {body} from 'express-validator';import * as c from '../controllers/event.controller.js';import {authenticate} from '../middlewares/auth.middleware.js';import {validate} from '../middlewares/validate.middleware.js';
+const r=Router(),rules=[body('title').trim().isLength({min:3,max:120}),body('description').trim().isLength({min:10,max:3000}),body('location').trim().isLength({min:2,max:160}),body('startsAt').isISO8601(),body('category').isMongoId(),body('endsAt').optional({nullable:true}).isISO8601(),body('coverImage').optional().isURL()];
+r.get('/',c.list);r.get('/:id',c.get);r.post('/',authenticate,rules,validate,c.create);r.put('/:id',authenticate,rules,validate,c.update);r.delete('/:id',authenticate,c.remove);export default r;
