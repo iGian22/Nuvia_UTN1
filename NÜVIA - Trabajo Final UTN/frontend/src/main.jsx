@@ -1035,8 +1035,6 @@ function Detail() {
 
 
 function Categories() {
-  const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
   const [items, setItems] = useState([]);
   const [eventItems, setEventItems] = useState([]);
   const [search, setSearch] = useState('');
@@ -1188,7 +1186,7 @@ function Categories() {
       <label>ORGANIZACIÓN</label>
 
       <h1>
-        Administración de categorías<span>.</span>
+        Categorías<span>.</span>
       </h1>
 
       <p>
@@ -1217,7 +1215,6 @@ function Categories() {
       </div>
 
       {/* FORMULARIO */}
-      {isAdmin ? (
       <div
         className="card"
         style={{
@@ -1354,11 +1351,6 @@ function Categories() {
           </div>
         </form>
       </div>
-      ) : (
-        <p className="card" style={{ padding: '1rem' }}>
-          Solo un administrador puede crear, editar o eliminar categorías.
-        </p>
-      )}
 
       {/* LISTADO */}
 
@@ -1409,7 +1401,7 @@ return (
       transition: 'border-color 0.25s, box-shadow 0.25s'
     }}
   >
-    {isAdmin && <button
+    <button
       type="button"
       onClick={() => remove(category)}
       title="Eliminar categoría"
@@ -1428,7 +1420,7 @@ return (
       }}
     >
       <Trash2 size={19} />
-    </button>}
+    </button>
 
     <div style={{ padding: '1.3rem' }}>
       <div
@@ -1462,7 +1454,7 @@ return (
         {count} {count === 1 ? 'evento asociado' : 'eventos asociados'}
       </small>
 
-      {isAdmin && <div className="categoryActions" style={{ marginTop: '1rem' }}>
+      <div className="categoryActions" style={{ marginTop: '1rem' }}>
         <button
           className="ghost"
           type="button"
@@ -1470,7 +1462,7 @@ return (
         >
           Editar
         </button>
-      </div>}
+      </div>
     </div>
   </motion.div>
 );
